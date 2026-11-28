@@ -40,11 +40,20 @@
 
     zlsFor = system: zls.packages.${system}.default;
 
-    mkZigPackage = { pkgs, zig, pname, src, zigArgs ? "" }:
+    mkZigPackage = { pkgs, zig, pname, src, zigArgs ? "", deps ? { }, meta ? { } }:
+      let
+        zon = builtins.readFile (src + "/build.zig.zon");
+        hashOf = name: builtins.head (builtins.match ''.*\.${name} = \.\{[^}]*\.hash = "([^"]+)".*'' zon);
+        place = name: dep: "cp -r ${dep} zig-pkg/${hashOf name}";
+      in
       pkgs.stdenv.mkDerivation {
         name = pname;
         nativeBuildInputs = [ zig ];
-        inherit src;
+        inherit src meta;
+        postPatch = pkgs.lib.optionalString (deps != { }) ''
+          mkdir -p zig-pkg
+          ${pkgs.lib.concatStringsSep "\n" (pkgs.lib.mapAttrsToList place deps)}
+        '';
         buildPhase = ''
           zig build --release=fast ${zigArgs}
         '';
