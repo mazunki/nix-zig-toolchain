@@ -4,12 +4,12 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
     zig-overlay.url = "github:mitchellh/zig-overlay";
-    zls.url = "github:zigtools/zls/0.16.x";
+    zls.url = "github:zigtools/zls/0.17.x";
   };
 
   outputs = { self, nixpkgs, zig-overlay, zls }:
   let
-    version = "0.16.0";
+    version = "0.17.1";
 
     systems = builtins.attrNames zig-overlay.packages;
     forAllSystems = f: builtins.listToAttrs (map (system: {

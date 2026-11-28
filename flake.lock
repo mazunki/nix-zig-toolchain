@@ -50,16 +50,16 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1776067740,
-        "narHash": "sha256-B35lpsqnSZwn1Lmz06BpwF7atPgFmUgw1l8KAV3zpVQ=",
+        "lastModified": 1791883866,
+        "narHash": "sha256-yvkDdToRZ4IgPc9tSBzzCYJvTLf8n5eE3rgUkpCuD5A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "7e495b747b51f95ae15e74377c5ce1fe69c1765f",
+        "rev": "a033e66ab94a6bedf2c3d58d93a36319d3cbbbaf",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-25.11",
+        "ref": "nixos-26.05",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -95,11 +95,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1776183664,
-        "narHash": "sha256-lmTMKC0Rc0L1GChNEAkn+hV/iaFMU4B2C9NkQqydumo=",
+        "lastModified": 1790985140,
+        "narHash": "sha256-2soIfrlRmeSvZuHRNFojArInqEZRkPrzqiA3VEMla04=",
         "owner": "silversquirl",
         "repo": "zig-flake",
-        "rev": "2c9eec04c4a27ca54addd9e6c28a5a64906cba0a",
+        "rev": "392d312ade846f29ba8cf3fe3e82cc56cb40d11e",
         "type": "github"
       },
       "original": {
@@ -115,11 +115,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1787055166,
-        "narHash": "sha256-8CJY4I5765THUNvhl3VWD5WRcr7bwcVYb57BFoehbbw=",
+        "lastModified": 1795825799,
+        "narHash": "sha256-u7ygngAN13N1hePxT7UYM2vkVgkbBWM2x019F2ZROyU=",
         "owner": "mitchellh",
         "repo": "zig-overlay",
-        "rev": "221691aa23c6b6a349b46ab85fda2b84ee321781",
+        "rev": "d3f0eee5977d97e8c51a7d363ac081fdeaf9b8ae",
         "type": "github"
       },
       "original": {
@@ -134,16 +134,16 @@
         "zig-flake": "zig-flake"
       },
       "locked": {
-        "lastModified": 1779661998,
-        "narHash": "sha256-Ac9Uwf4d+jUk4uCFoItUGBXq09CbrPb5dMSkoMU23k4=",
+        "lastModified": 1794764611,
+        "narHash": "sha256-jhMmPgytwiNSEWFJGF0A4HxtwUjYpE7DtiEqtMC7N/c=",
         "owner": "zigtools",
         "repo": "zls",
-        "rev": "3e0d082084be43e36865136a138c1fe2023b33ca",
+        "rev": "8c0a6c0ca21c58fc0a09ca4c15522b5ad86f5579",
         "type": "github"
       },
       "original": {
         "owner": "zigtools",
-        "ref": "0.16.x",
+        "ref": "0.17.x",
         "repo": "zls",
         "type": "github"
       }
