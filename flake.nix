@@ -53,9 +53,17 @@
         '';
       };
 
-    mkZigShell = { pkgs, extraPackages ? [] }:
+    # zig-out/bin goes first on PATH, found by walking up to flake.nix from
+    # wherever the shell starts; `shellHook` runs after that
+    mkZigShell = { pkgs, extraPackages ? [], shellHook ? "" }:
       pkgs.mkShell {
         packages = [ (zigFor pkgs.system) (zlsFor pkgs.system) ] ++ extraPackages;
+        shellHook = ''
+          root=$PWD
+          while [ "$root" != / ] && [ ! -e "$root/flake.nix" ]; do root=''${root%/*}; root=''${root:-/}; done
+          [ -e "$root/flake.nix" ] && export PATH="$root/zig-out/bin:$PATH"
+          unset root
+        '' + shellHook;
       };
   in
   {
